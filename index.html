@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183f36">
+  <meta name="description" content="Catálogo de fichas de piezas de la Façana de la Glòria. Consulta por código de bloque y localiza la documentación original.">
+  <title>Glòries · Catálogo de fichas</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#search">Ir al buscador</a>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Glòries, inicio"><span class="brand-mark" aria-hidden="true">G<span>·</span></span><span>GLÒRIES<small>ARCHIVO DE PRODUCCIÓN</small></span></a>
+    <span class="project-label">P–228 <span>/</span> Façana de la Glòria</span>
+  </header>
+  <main>
+    <section class="intro">
+      <div><p class="eyebrow">DOCUMENTACIÓN COMPARTIDA</p><h1>Cada pieza,<br>su ficha de origen<span>.</span></h1><p class="lead">Busca un código de bloque y localiza la documentación<br class="desktop-break"> para tu próxima producción.</p></div>
+      <div class="archive-art" aria-hidden="true"><div class="arch arch-one"></div><div class="arch arch-two"></div><div class="arch arch-three"></div><span>GLÒRIA / CATÀLEG DE PECES</span></div>
+    </section>
+    <section class="catalog" aria-label="Buscador del catálogo">
+      <div class="search-toolbar">
+        <div class="search-wrap"><label for="search">Código de bloque</label><div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="Escribe o pega un código…" autocomplete="off" spellcheck="false" aria-controls="results"><kbd aria-hidden="true">/</kbd></div></div>
+        <div class="filter"><label for="production">Producción</label><select id="production"><option value="">Todas las producciones</option></select></div>
+        <div class="filter"><label for="symmetry">Documentación</label><select id="symmetry"><option value="">Todas las piezas</option><option value="no">Directa</option><option value="yes">Por simetría</option></select></div>
+      </div>
+      <div class="catalog-meta"><p id="result-count" role="status" aria-live="polite">Cargando catálogo…</p><button id="reset" class="text-button" hidden>Limpiar filtros <span aria-hidden="true">↗</span></button><button id="refresh" class="text-button">Actualizar <span aria-hidden="true">↻</span></button></div>
+      <div class="workspace">
+        <div class="results-area"><div class="table-scroll"><table><caption class="sr-only">Piezas del catálogo. Selecciona un código para consultar su ficha.</caption><thead><tr><th scope="col">CÓDIGO DE BLOQUE</th><th scope="col">PRODUCCIÓN DE ORIGEN</th><th scope="col">FICHA</th></tr></thead><tbody id="results"></tbody></table></div>
+          <div id="empty" class="empty" hidden><span aria-hidden="true">⌕</span><h2 id="empty-title">No hay coincidencias</h2><p id="empty-message">Prueba con una parte del código o cambia los filtros.</p></div>
+          <nav id="pagination" class="pagination" aria-label="Páginas de resultados" hidden><button id="previous" class="page-button">← Anterior</button><span id="page-label"></span><button id="next" class="page-button">Siguiente →</button></nav>
+        </div>
+        <aside id="detail" class="detail" aria-label="Detalle de la pieza"><p class="eyebrow">FICHA DE LA PIEZA</p><div class="detail-placeholder"><span aria-hidden="true">↖</span><h2>Empieza por un código</h2><p>Selecciona una pieza para consultar su ficha y la producción donde se documentó.</p></div></aside>
+      </div>
+      <div class="catalog-footer"><span class="live-dot" aria-hidden="true"></span><span id="updated">Catálogo compartido</span><span class="footer-note">Registro no implica ficha terminada.</span></div>
+    </section>
+    <section class="summary" aria-label="Resumen del archivo"><div><strong id="total-blocks">—</strong><span>BLOQUES REGISTRADOS</span></div><div><strong id="total-sheets">—</strong><span>FICHAS DE ORIGEN</span></div><div><strong id="total-productions">—</strong><span>PRODUCCIONES</span></div><p>Una referencia común.<br>Para seguir construyendo.</p></section>
+  </main>
+  <footer class="page-footer"><span>GLÒRIES · CATÁLOGO DE FICHAS</span><span>Consulta la referencia. Reutiliza el trabajo.</span></footer>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
