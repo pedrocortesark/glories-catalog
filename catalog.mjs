@@ -47,7 +47,7 @@ export function parseCatalog(text) {
     const key = entry.Block.toUpperCase();
     if (codes.has(key)) throw new Error(`Código de bloque duplicado: ${entry.Block}.`);
     codes.add(key);
-    // Optional future field. Old catalogues only know the production of origin.
+    // Older catalogues only know the production of origin.
     entry.productions = [...new Set([entry.CodiProduccio,
       ...(entry.Produccions || '').split('|')].map(value => value.trim()).filter(Boolean))];
     entry.symmetric = /^(sí|si|yes|true|1)$/i.test(entry.Simetric || '');
